@@ -308,3 +308,26 @@ input[type="text"]:focus {
   gap: 8px;
   margin-bottom: 8px;
 }
+
+.hl-active {
+  outline: 2px solid #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+@media print {
+  .presets,
+  .actions-row,
+  .tabs,
+  .btn,
+  .badges {
+    display: none !important;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    border: none;
+    box-shadow: none;
+  }
+}
+
