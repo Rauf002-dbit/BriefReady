@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
@@ -83,6 +83,11 @@ export default function App() {
   const [brief, setBrief] = useState(null);
   const [checklist, setChecklist] = useState([]);
   const [questions, setQuestions] = useState([]);
+
+  // Pre-warm Render backend on page load so cold starts don't block the first click
+  useEffect(() => {
+    fetch(`${API}/`).catch(() => {});
+  }, []);
 
   async function analyse() {
     setError("");
